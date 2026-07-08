@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Position": {
+      "title": "Position",
+      "description": "An electoral office/position seat contested in the student association.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "label"]
+    },
+    "Aspirant": {
+      "title": "Aspirant",
+      "description": "A certified nominee student running for an electoral office.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "matricNo": { "type": "string" },
+        "positionId": { "type": "string" },
+        "manifesto": { "type": "string" },
+        "avatarSeed": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "matricNo", "positionId", "manifesto", "avatarSeed"]
+    },
+    "Voter": {
+      "title": "Voter",
+      "description": "A registered student voter roster profile with voting credentials and ballot cast transaction state.",
+      "type": "object",
+      "properties": {
+        "matricNo": { "type": "string" },
+        "name": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "voted": { "type": "boolean" },
+        "votedAt": { "type": "string" },
+        "receiptId": { "type": "string" },
+        "ballot": { "type": "object" }
+      },
+      "required": ["matricNo", "name", "passwordHash", "voted"]
+    },
+    "Branding": {
+      "title": "Branding",
+      "description": "Portal branding layout overrides and electoral commission name credentials.",
+      "type": "object",
+      "properties": {
+        "commissionName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "logoType": { "type": "string" },
+        "logoPresetIdx": { "type": "number" },
+        "faviconUrl": { "type": "string" }
+      },
+      "required": ["commissionName", "logoType", "logoPresetIdx"]
+    }
+  },
+  "firestore": {
+    "positions": {
+      "schema": "Position",
+      "description": "List of active contested student association seats/positions."
+    },
+    "aspirants": {
+      "schema": "Aspirant",
+      "description": "Pool of certified nominees contesting for election seats."
+    },
+    "voters": {
+      "schema": "Voter",
+      "description": "Student register accounts with voting authorization, credentials, and transacted ballot receipts."
+    },
+    "system": {
+      "schema": "Branding",
+      "description": "Global settings and custom branding assets for the portal commission."
+    }
+  }
+}
